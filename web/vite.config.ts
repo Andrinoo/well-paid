@@ -65,9 +65,22 @@ export default defineConfig(({ mode }) => {
       server.middlewares.use((req, _res, next) => {
         const raw = req.url || "";
         const url = raw.split("?")[0] || "";
-        if (url === "/rebecca" || url === "/rebecca/" || url === "/rebecca/lista") {
+        if (
+          url === "/convite" ||
+          url === "/convite/" ||
+          url === "/convite/lista" ||
+          url === "/convite/enviar" ||
+          url === "/rebecca" ||
+          url === "/rebecca/" ||
+          url === "/rebecca/lista" ||
+          url === "/rebecca/enviar"
+        ) {
           const qs = raw.includes("?") ? raw.slice(raw.indexOf("?")) : "";
           req.url = `/rebecca.html${qs}`;
+        }
+        if (url === "/convite/fundo.jpg" || url === "/convite/fundo.png" || url === "/convite/convite.mp4") {
+          const qs = raw.includes("?") ? raw.slice(raw.indexOf("?")) : "";
+          req.url = `/rebecca/${url.slice("/convite/".length)}${qs}`;
         }
         next();
       });

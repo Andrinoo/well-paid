@@ -3,9 +3,17 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/convite", "destination": "/rebecca.html" },
+    { "source": "/convite/", "destination": "/rebecca.html" },
+    { "source": "/convite/lista", "destination": "/rebecca.html" },
+    { "source": "/convite/enviar", "destination": "/rebecca.html" },
+    { "source": "/convite/fundo.jpg", "destination": "/rebecca/fundo.jpg" },
+    { "source": "/convite/fundo.png", "destination": "/rebecca/fundo.png" },
+    { "source": "/convite/convite.mp4", "destination": "/rebecca/convite.mp4" },
     { "source": "/rebecca", "destination": "/rebecca.html" },
     { "source": "/rebecca/", "destination": "/rebecca.html" },
     { "source": "/rebecca/lista", "destination": "/rebecca.html" },
+    { "source": "/rebecca/enviar", "destination": "/rebecca.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
