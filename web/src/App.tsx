@@ -9,6 +9,8 @@ import { IncomesPage } from "./pages/Incomes";
 import { InvestmentsPage } from "./pages/Investments";
 import { LandingPage } from "./pages/Landing";
 import { LoginPage } from "./pages/Login";
+import { GuestListPage } from "./rebecca/GuestListPage";
+import { InvitePage } from "./rebecca/InvitePage";
 import { RecoverPage } from "./pages/Recover";
 import { RegisterPage } from "./pages/Register";
 import { ReservePage } from "./pages/Reserve";
@@ -39,6 +41,8 @@ export function App() {
         />
         <Route path="/confirmar-email" element={<ConfirmEmailPage />} />
         <Route path="/recuperar" element={<RecoverPage />} />
+        <Route path="/rebecca" element={<InvitePage />} />
+        <Route path="/rebecca/lista" element={<GuestListPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
             <Route path="/app" element={<DashboardPage />} />

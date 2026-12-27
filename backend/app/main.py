@@ -16,6 +16,7 @@ from app.api.routes import (
     admin,
     announcements,
     auth,
+    birthday_rsvp,
     categories,
     dashboard,
     emergency_reserve,
@@ -228,6 +229,7 @@ async def log_requests(request: Request, call_next):
 
 app.include_router(health.router)
 app.include_router(auth.router)
+app.include_router(birthday_rsvp.router)
 _sa_prefix = get_settings().superadmin_api_prefix_path
 app.include_router(admin.router, prefix=_sa_prefix)
 app.include_router(superadmin_billing.router, prefix=_sa_prefix)

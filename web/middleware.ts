@@ -19,6 +19,18 @@ export default function middleware(request: Request): Response | undefined {
     return new Response("Not found", { status: 404, headers: STEALTH_HEADERS });
   }
 
+  if (pathname === "/rebecca" || pathname === "/rebecca/" || pathname === "/rebecca/lista") {
+    const target = new URL(request.url);
+    target.pathname = "/rebecca.html";
+    return new Response(null, {
+      status: 200,
+      headers: {
+        "x-middleware-rewrite": target.toString(),
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
+
   if (secret && (pathname === secret || pathname.startsWith(`${secret}/`))) {
     const target = new URL(request.url);
     target.pathname = "/sa.html";

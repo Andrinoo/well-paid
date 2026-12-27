@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /sa.html
+Disallow: /rebecca
+Disallow: /rebecca/

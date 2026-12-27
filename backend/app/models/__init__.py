@@ -1,5 +1,6 @@
 from app.models.base import Base
 from app.models.admin_audit_event import AdminAuditEvent
+from app.models.birthday_rsvp import BirthdayRsvp
 from app.models.announcement import Announcement
 from app.models.announcement_user_state import AnnouncementUserState
 from app.models.app_usage_event import AppUsageEvent
@@ -35,6 +36,7 @@ from app.models.user import User
 __all__ = [
     "Base",
     "AdminAuditEvent",
+    "BirthdayRsvp",
     "Announcement",
     "AnnouncementUserState",
     "AppUsageEvent",

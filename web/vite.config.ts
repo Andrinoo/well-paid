@@ -60,8 +60,27 @@ export default defineConfig(({ mode }) => {
   const saApi =
     env.SUPERADMIN_API_PREFIX || process.env.SUPERADMIN_API_PREFIX || "/sa-api";
 
+  function rebeccaInvitePlugin(): Plugin {
+    function intercept(server: ViteDevServer | PreviewServer) {
+      server.middlewares.use((req, _res, next) => {
+        const raw = req.url || "";
+        const url = raw.split("?")[0] || "";
+        if (url === "/rebecca" || url === "/rebecca/" || url === "/rebecca/lista") {
+          const qs = raw.includes("?") ? raw.slice(raw.indexOf("?")) : "";
+          req.url = `/rebecca.html${qs}`;
+        }
+        next();
+      });
+    }
+    return {
+      name: "wp-rebecca-invite",
+      configureServer: intercept,
+      configurePreviewServer: intercept,
+    };
+  }
+
   return {
-    plugins: [react(), tailwindcss(), saStealthPlugin(saPath, saApi)],
+    plugins: [react(), tailwindcss(), saStealthPlugin(saPath, saApi), rebeccaInvitePlugin()],
     server: {
       host: true,
       port: 5174,
@@ -79,6 +98,7 @@ export default defineConfig(({ mode }) => {
         input: {
           main: path.resolve(rootDir, "index.html"),
           sa: path.resolve(rootDir, "sa.html"),
+          rebecca: path.resolve(rootDir, "rebecca.html"),
         },
       },
     },
